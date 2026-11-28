@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "project": "formal",
+ "modules": [
+  "GlTF"
+ ],
+ "claims": [
+  {
+   "says": "In a glTF model that passes the safety validation spec, every element of every accessor in a buffer view (offsets plus index times stride plus element size) lies inside its buffer.",
+   "theorem": "GlTF.Validate.accessor_element_in_buffer",
+   "about": "model"
+  },
+  {
+   "says": "Whenever the GLB container parser spec succeeds, it has found a JSON chunk, and the JSON chunk and any BIN chunk it reports lie inside the input bytes.",
+   "theorem": "GlTF.Glb.parseFrame_ok_in",
+   "about": "model"
+  },
+  {
+   "says": "In MiniC, the translated C tg3__glb_frame_parse, on any input under 2^64 bytes and a separate 48-byte frame, ends without UB, returns the spec's code, alters only the frame, set per spec on success.",
+   "theorem": "GlTF.C.Proofs.glb_frame_parse_refines",
+   "about": "model"
+  },
+  {
+   "says": "In MiniC, the translated C tg3__glb_layout terminates without UB, returns 1 exactly when the spec layout succeeds, and then stores the specified frame and total size in its two outputs.",
+   "theorem": "GlTF.C.Proofs.glb_layout_correct",
+   "about": "model"
+  },
+  {
+   "says": "In MiniC, the translated C tg3__wr_u64le, given 8 bytes of room at the offset, runs without UB and replaces exactly those bytes with the little-endian encoding of its value.",
+   "theorem": "GlTF.C.Proofs.wr_u64le_writes",
+   "about": "model"
+  }
+ ]
+}
